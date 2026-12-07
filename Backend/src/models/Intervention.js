@@ -106,4 +106,5 @@ const interventionSchema = new mongoose.Schema(
 interventionSchema.index({ location: "2dsphere" });
 interventionSchema.index({ client: 1, createdAt: -1 });
 
+
 export default mongoose.model("Intervention", interventionSchema);
