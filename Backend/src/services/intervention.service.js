@@ -2,7 +2,7 @@ const Site = require("../models/Site");
 const Secteur = require("../models/Secteur");
 const Intervention = require("../models/Intervention");
 const AppError = require("../utils/AppError");
-const { ROLES } = require("../constants/roles");
+const { ROLES } = require("../utils/constants");
 const { STATUTS } = require("../utils/constants");
 
 const OBJECT_ID_REGEX = /^[0-9a-fA-F]{24}$/;
@@ -16,10 +16,10 @@ function buildOwnerShipFilter(user) {
 }
 
 async function create(clientId, data) {
-  const site = await site.findOne({ _id: data.site, client: clientId });
+  const site = await Site.findOne({ _id: data.site, client: clientId });
 
   if (!site) {
-    throw new AppError("site not found", 404);
+    throw new AppError("Site not found", 404);
   }
 
   const secteurActif = await Secteur.exists({ _id: site.secteur, actif: true });
