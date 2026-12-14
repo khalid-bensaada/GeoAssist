@@ -1,12 +1,13 @@
-import { ROLES } from "../utils/constants.js";
-import pointSchema from "./schemas/point.schema";
-import mongoose from "mongoose";
+const mongoose = require("mongoose");
+const bcrypt = require("bcrypt");
+const { ROLES } = require("../utils/constants");
+const pointSchema = require("./schemas/point.schema");
 
 const userSchema = new mongoose.Schema({
-  name : {
-    type : String,
-    required : true,
-    trim : true,
+  name: {
+    type: String,
+    required: true,
+    trim: true,
   },
 
   email: {
@@ -17,32 +18,40 @@ const userSchema = new mongoose.Schema({
     trim: true,
   },
 
-  password : {
-    type : String,
-    required : true,
+  password: {
+    type: String,
+    required: true,
+    select: false,
   },
 
-  role : {
-    type : String,
-    enum : ROLES,
-    required : true,
+  role: {
+    type: String,
+    enum: ROLES,
+    required: true,
   },
 
-  disponible : {
-    type : Boolean,
-    default : true
+  disponible: {
+    type: Boolean,
+    default: true,
   },
 
-  location : {
-    type : pointSchema,
-    required : true
+  location: {
+    type: pointSchema,
   },
 
-  positionUpdatedAt : {
-    type : Date
-  }
+  positionUpdatedAt: {
+    type: Date,
+  },
 
-
+  missionActive: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "Intervention",
+    default: null,
+  },
 });
 
-export default mongoose.model("User", userSchema);
+userSchema.methods.comparePassword = function (candidate) {
+  return bcrypt.compare(candidate, this.password);
+};
+
+module.exports = mongoose.model("User", userSchema);

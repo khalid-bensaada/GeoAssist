@@ -2,8 +2,8 @@ require("dotenv").config();
 
 module.exports = {
   port: process.env.PORT || 5000,
-  mongoUri: process.env.MONGODB_URI,
+  mongoUri: process.env.MONGO_URI,
   jwtSecret: process.env.JWT_SECRET,
-  jwtExpiresIn: process.env.JWT_EXPIRES_IN || "8h",
-  clientOrigin: process.env.CLIENT_ORIGIN,
+  jwtExpiresIn: process.env.JWT_EXPIRES_IN || "1d",
+  clientOrigin: process.env.CLIENT_URL,
 };

@@ -44,8 +44,7 @@ async function seed() {
       positionUpdatedAt: new Date(),
       ...extra,
     });
-
-  // Missions actives : identifiants préparés pour remplir missionActive
+    
   const missionTech2 = new mongoose.Types.ObjectId();
   const missionTech3 = new mongoose.Types.ObjectId();
 

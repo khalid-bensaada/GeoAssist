@@ -1,5 +1,5 @@
-import mongoose from "mongoose";
-import pointSchema from "./schemas/point.schema.js";
+const mongoose = require("mongoose");
+const pointSchema = require("./schemas/point.schema");
 
 const siteSchema = new mongoose.Schema({
   name: {
@@ -33,4 +33,4 @@ const siteSchema = new mongoose.Schema({
   },
 });
 
-export default mongoose.model("Site", siteSchema);
+module.exports = mongoose.model("Site", siteSchema);

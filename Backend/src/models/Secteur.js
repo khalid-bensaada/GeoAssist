@@ -1,4 +1,4 @@
-import mongoose from "mongoose";
+const mongoose = require("mongoose");
 
 const secteurSchema = new mongoose.Schema({
 
@@ -22,4 +22,5 @@ const secteurSchema = new mongoose.Schema({
     }
 });
 
-export default mongoose.model("Secteur", secteurSchema);
+
+module.exports = mongoose.model("Secteur", secteurSchema);

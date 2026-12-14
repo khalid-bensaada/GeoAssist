@@ -10,4 +10,10 @@ const STATUTS = Object.freeze({
   TERMINEE: "terminee",
 });
 
-module.exports = { ROLES, STATUTS };
+const TRANSITIONS = {
+  affectee: ["en_cours"],
+  en_cours: ["terminee"],
+};
+
+
+module.exports = { ROLES, STATUTS, TRANSITIONS };

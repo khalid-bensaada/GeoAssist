@@ -1,6 +1,6 @@
-import mongoose from "mongoose";
-import pointSchema from "./schemas/point.schema.js";
-import { STATUTS } from "../utils/constants.js";
+const mongoose = require("mongoose");
+const pointSchema = require("./schemas/point.schema");
+const { STATUTS } = require("../utils/constants");
 
 const interventionSchema = new mongoose.Schema(
   {
@@ -107,4 +107,4 @@ interventionSchema.index({ location: "2dsphere" });
 interventionSchema.index({ client: 1, createdAt: -1 });
 
 
-export default mongoose.model("Intervention", interventionSchema);
+module.exports = mongoose.model("Intervention", interventionSchema);
