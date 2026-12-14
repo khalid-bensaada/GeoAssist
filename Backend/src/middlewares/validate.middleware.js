@@ -1,6 +1,6 @@
-function validate(schema) {
+function validate(schema, source = "body") {
   return (req, res, next) => {
-    const result = schema.safeParse(req.body);
+    const result = schema.safeParse(req[source]);
 
     if (!result.success) {
       const errors = result.error.issues.map((issue) => ({
@@ -8,10 +8,15 @@ function validate(schema) {
         message: issue.message,
       }));
 
-      return res.status(400).json({ message: "invalid data ", errors });
+      return res.status(400).json({ message: "Invalid data", errors });
     }
 
-    req.body = result.data;
+    if (source === "body") {
+      req.body = result.data;
+    } else if (source === "query") {
+      req.validatedQuery = result.data;
+    }
+
     next();
   };
 }
